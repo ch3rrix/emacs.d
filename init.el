@@ -83,7 +83,8 @@
 
 ;;; Minibuffer and completion
 
-(setopt enable-recursive-minibuffers t
+(setopt use-short-answers t             ; y/n instead of yes/no
+        enable-recursive-minibuffers t
         completions-detailed t
         completion-cycle-threshold 1
         tab-always-indent 'complete)
@@ -242,7 +243,7 @@
   :config
   (plasma-theme-sync-mode))
 
-(set-face-attribute 'default nil :family "Noto Sans Mono" :height 120)
+(set-face-attribute 'default nil :family "Iosevka Nerd Font" :height 140)
 
 ;;; Terminal
 
