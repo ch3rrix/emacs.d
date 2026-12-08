@@ -1,0 +1,32 @@
+# Track the configuration; ignore what Emacs generates at runtime.
+
+# Packages and compiled code (use-package reinstalls packages on first start)
+/elpa/
+/eln-cache/
+*.elc
+*.eln
+
+# Caches
+/.cache/
+/url/
+/tree-sitter/
+/org-persist/
+/multisession/
+/transient/history.el
+
+# History and session state: machine-specific, may hold private data
+/history
+/projects.eld
+/tramp
+/recentf
+/places
+/eshell/
+/network-security.data
+/server/
+/auto-save-list/
+/.emacs.desktop*
+
+# Backup, auto-save and lock files
+*~
+\#*#
+.#*
