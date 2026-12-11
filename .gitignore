@@ -18,12 +18,13 @@
 /history
 /projects.eld
 /tramp
-/recentf
-/places
+/recentf.eld
+/places.eld
 /eshell/
 /network-security.data
 /server/
 /auto-save-list/
+/auto-save/
 /.emacs.desktop*
 
 # Backup, auto-save and lock files

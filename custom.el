@@ -5,8 +5,8 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(avy cape consult corfu eat embark embark-consult json-mode kind-icon
-	 magit marginalia markdown-mode orderless vertico yaml-mode)))
+   '(avy cape consult corfu eat embark embark-consult magit marginalia
+         markdown-mode nerd-icons-corfu orderless vertico)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.

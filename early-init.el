@@ -3,7 +3,8 @@
 ;;; Commentary:
 
 ;; Loaded before the package system and the first frame are set up:
-;; startup GC tuning, compiler warning noise and the first frame's look.
+;; startup GC tuning, compiler warning noise, the font and the first
+;; frame's look.
 ;; Everything else lives in init.el.
 
 ;;; Code:
@@ -27,6 +28,9 @@
       initial-frame-alist '((fullscreen . maximized)
                             (background-color . "#000000")
                             (foreground-color . "#ffffff")))
+
+;; Every frame's font, set here so the first frame opens with it.
+(push '(font . "Iosevka Nerd Font-14") default-frame-alist)
 
 (when (fboundp 'tool-bar-mode)
   (tool-bar-mode -1))
