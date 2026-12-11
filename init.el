@@ -105,6 +105,39 @@
 (delete-selection-mode)
 (editorconfig-mode)
 
+;;; Multiple cursors
+
+;; C-> and C-< add the next/previous match of the selection, or a cursor
+;; on the next/previous line; the rest is under C-c m.  C-g quits, and
+;; so does Return in a GUI (in a terminal it inserts a newline at every
+;; cursor, as C-j does everywhere).  The first time a command runs with
+;; several cursors, you are asked whether to run it at every cursor;
+;; answers are kept in .mc-lists.el.
+(use-package multiple-cursors
+  :bind (("C->"           . mc/mark-next-like-this)
+         ("C-<"           . mc/mark-previous-like-this)
+         ("C-S-<mouse-1>" . mc/add-cursor-on-click)
+         :prefix-map multiple-cursors-prefix-map
+         :prefix "C-c m"
+         ("m" . mc/mark-more-like-this-extended) ; then arrows: add, skip, remove
+         ("n" . mc/mark-next-like-this)
+         ("p" . mc/mark-previous-like-this)
+         ("a" . mc/mark-all-like-this)
+         ("d" . mc/mark-all-like-this-in-defun)
+         ("r" . mc/mark-all-in-region)
+         ("l" . mc/edit-lines)
+         ("b" . mc/edit-beginnings-of-lines)
+         ("e" . mc/edit-ends-of-lines)
+         ("#" . mc/insert-numbers))
+  :init
+  ;; Not :config: the commands load their own files and the core, never
+  ;; multiple-cursors.el, which is what :config waits for.
+  (with-eval-after-load 'multiple-cursors-core
+    ;; Corfu's popup follows only the real cursor: pause it while there are others.
+    (add-to-list 'mc/unsupported-minor-modes 'corfu-mode)
+    ;; M-y: each cursor pastes from its own kill ring, not one consult prompt.
+    (keymap-set mc/keymap "<remap> <consult-yank-pop>" #'yank-pop)))
+
 ;;; Windows
 
 (windmove-default-keybindings 'control)
